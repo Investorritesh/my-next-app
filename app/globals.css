@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
+/* Define base colors for light and dark modes */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Light Mode */
+  --color-primary: #4f46e5; /* Indigo-600 */
+  --color-secondary: #f3f4f6; /* Gray-100 */
+  --color-background: #ffffff;
+  --color-text-primary: #1f2937; /* Gray-800 */
+  --color-text-secondary: #6b7280; /* Gray-500 */
+  --color-border: #e5e7eb; /* Gray-200 */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dark Mode */
+    --color-primary: #818cf8; /* Indigo-400 */
+    --color-secondary: #1f2937; /* Gray-800 */
+    --color-background: #0f172a; /* Slate-900 */
+    --color-text-primary: #f3f4f6; /* Gray-100 */
+    --color-text-secondary: #9ca3af; /* Gray-400 */
+    --color-border: #334155; /* Slate-700 */
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-geist-sans), sans-serif;
+  transition: background-color 0.3s, color 0.3s;
 }
+
+/* Custom utility classes based on CSS variables */
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-secondary-light {
+  color: var(--color-text-secondary);
+}
+
+.bg-user-message {
+  background-color: var(--color-primary);
+}
+
+.bg-bot-message {
+  background-color: var(--color-secondary);
+}
+
+.border-default {
+  border-color: var(--color-border);
+}
+
+/* Override default Tailwind for Geist fonts (used in layout.js) */
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* Add this to your globals.css file, preferably near the bottom */
+.text-rgb-glow {
+  filter: drop-shadow(1px 0 3px rgba(255, 0, 0, 0.7)) /* Red component */
+          drop-shadow(0 -1px 3px rgba(0, 255, 0, 0.7)) /* Green component */
+          drop-shadow(-1px 1px 3px rgba(0, 0, 255, 0.7)); /* Blue component */
+}
+/* --- NEW CSS FOR CONTINUOUS BACKGROUND EFFECT --- */
+
+/* Keyframes for gentle movement */
+@keyframes continuous-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Base class for the animated gradient background */
+.bg-animated-gradient {
+  /* Using a vibrant gradient with high contrast for the animation */
+  background: linear-gradient(-45deg, 
+    #f0f0f0, /* Light grey/white for light mode */
+    #e6e6fa, /* Lavender */
+    #add8e6, /* Light Blue */
+    #f0f0f0  /* Light grey/white */
+  );
+  
+  /* Use a very large background size to ensure the movement is subtle and gentle */
+  background-size: 400% 400%; 
+  animation: continuous-gradient 25s ease infinite; /* Slow, continuous loop */
+}
+
+/* Dark mode adjustment for the animated gradient */
+@media (prefers-color-scheme: dark) {
+  .bg-animated-gradient {
+    background: linear-gradient(-45deg, 
+      #0a0a0a, /* Dark background */
+      #1e1e2d, /* Deep blue/purple */
+      #2c3e50, /* Dark slate blue */
+      #0a0a0a  /* Dark background */
+    );
+    background-size: 400% 400%;
+    animation: continuous-gradient 25s ease infinite;
+  }
+}
+
